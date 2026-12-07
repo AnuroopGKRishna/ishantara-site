@@ -1,6 +1,6 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
-const heroVisual = document.querySelector(".hero-visual");
+const heroVisual = document.querySelector(".hero-visual, .thaalam-art");
 const soundToggle = document.querySelector("[data-sound-toggle]");
 const soundLabel = document.querySelector("[data-sound-label]");
 let soundContext;
@@ -108,7 +108,9 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.12 });
 
-  document.querySelectorAll(".home-page .section, .home-page .manifesto, .home-page .waitlist").forEach((section) => {
+  document.querySelectorAll(
+    ".home-page .section, .home-page .manifesto, .home-page .waitlist, .game-landing .thaalam-intro, .game-landing .thaalam-pillar, .game-landing .thaalam-outro",
+  ).forEach((section) => {
     section.classList.add("reveal-section");
     revealObserver.observe(section);
   });

@@ -261,14 +261,14 @@ body.home-page {
 }
 
 .home-page .site-header {
-  position: relative;
+  position: absolute;
   z-index: 4;
-  top: auto;
+  top: 2rem;
   right: 0;
   left: 0;
   min-height: 5.8rem;
-  border-color: rgba(239, 230, 212, .2);
-  background: #0c1511;
+  border-color: transparent;
+  background: transparent;
   color: var(--cream);
 }
 
@@ -413,7 +413,7 @@ body.home-page {
 .visual-crosshair { position: absolute; z-index: 2; color: var(--cream); }
 
 .visual-index {
-  top: 1.6rem;
+  top: 7rem;
   right: 7.5rem;
   display: flex;
   align-items: center;
@@ -444,7 +444,7 @@ body.home-page {
   text-transform: uppercase;
 }
 
-.home-page .vertical-note { top: 1.6rem; right: 1rem; color: rgba(239, 230, 212, .64); }
+.home-page .vertical-note { top: 7rem; right: 1rem; color: rgba(239, 230, 212, .64); }
 
 .visual-crosshair {
   top: 50%;
@@ -481,8 +481,8 @@ body.home-page {
 
 @media (max-width: 680px) {
   .home-page .topline { min-height: 1.8rem; }
-  .home-page .site-header { min-height: 4.6rem; background: #0c1511; }
-  .home-page .primary-nav { background: #101a15; }
+  .home-page .site-header { top: 1.8rem; min-height: 4.6rem; background: rgba(12, 13, 16, .78); backdrop-filter: blur(14px); }
+  .home-page .site-header .primary-nav { padding: .4rem 5vw 1rem; border: 0; border-bottom: 1px solid rgba(239, 230, 212, .15); border-radius: 0; background: #101115; }
   .home-page .primary-nav a { border-color: rgba(239, 230, 212, .15); }
   .home-page .primary-nav .nav-cta { border-color: rgba(239, 230, 212, .55); }
   .home-page .menu-toggle { color: var(--cream); }
@@ -549,7 +549,7 @@ body.home-page {
 .sound-toggle {
   position: absolute;
   z-index: 3;
-  top: 1.3rem;
+  top: 7rem;
   right: 1.4rem;
   display: inline-flex;
   min-height: 2.5rem;
@@ -653,4 +653,521 @@ body.home-page {
   }
 
   .home-page .reveal-section { opacity: 1; transform: none; }
+}
+
+body.home-page,
+body.games-page,
+body.game-landing {
+  --night: #0c0d10;
+  --panel: #191a20;
+  --violet: #beb3ff;
+  --lime: #d8f077;
+  background: var(--night);
+}
+
+.home-page .site-header .primary-nav .nav-cta {
+  padding: .82rem 1.2rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--violet);
+  color: #141319;
+  font-weight: 700;
+}
+
+.home-page .site-header .primary-nav .nav-cta:hover {
+  background: var(--lime);
+  color: #141319;
+  transform: translateY(-2px);
+}
+
+.home-page .site-header .primary-nav {
+  padding: .65rem;
+  border: 1px solid rgba(239, 230, 212, .14);
+  border-radius: 0 0 0 1.1rem;
+  background: rgba(12, 13, 16, .78);
+  backdrop-filter: blur(14px);
+}
+
+.home-page .hero { min-height: min(58rem, calc(100svh - 2rem)); }
+
+.home-page .hero h1 {
+  max-width: 10em;
+  font-family: var(--sans);
+  font-size: clamp(4rem, 8.6vw, 9.2rem);
+  font-weight: 850;
+  letter-spacing: -.095em;
+  line-height: .82;
+  text-transform: uppercase;
+}
+
+.home-page .hero h1 em {
+  color: var(--violet);
+  font-style: normal;
+  font-weight: 850;
+  text-shadow: 0 0 4rem rgba(190, 179, 255, .18);
+}
+
+.home-page .hero-copy { width: min(81%, 82rem); }
+
+.home-page .hero-intro { max-width: 23rem; font-size: .95rem; }
+
+.home-page .hero .round-link {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+.home-page .hero .round-link:hover { color: #141319; }
+.home-page .hero-ghost { -webkit-text-stroke-color: rgba(190, 179, 255, .25); }
+
+.home-page .ticker {
+  border-top: 1px solid rgba(190, 179, 255, .28);
+  border-bottom: 1px solid rgba(190, 179, 255, .28);
+  background: #14151a;
+}
+
+.home-page .ticker-track span { font-family: var(--sans); font-style: normal; font-weight: 800; letter-spacing: -.055em; text-transform: uppercase; }
+.home-page .ticker-track b { color: var(--violet); }
+
+.home-page .game-section,
+.home-page .principles {
+  background: var(--night);
+  color: var(--cream);
+}
+
+.home-page .game-section .section-heading,
+.home-page .principles .section-heading { border-color: rgba(239, 230, 212, .2); }
+
+.home-page .game-section .eyebrow,
+.home-page .principles .eyebrow { color: var(--cream); }
+
+.home-page .game-section .section-count,
+.home-page .principles .section-count { color: rgba(239, 230, 212, .48); }
+
+.home-page .game-feature {
+  gap: 1rem;
+  align-items: stretch;
+  padding: 1rem;
+  border: 1px solid rgba(239, 230, 212, .14);
+  border-radius: 1.7rem;
+  background: var(--panel);
+}
+
+.home-page .game-art {
+  min-height: 31rem;
+  aspect-ratio: .95;
+  border-radius: 1.15rem;
+  box-shadow: none;
+}
+
+.home-page .game-art img { object-position: center 45%; }
+
+.home-page .art-label {
+  bottom: 1.2rem;
+  left: 1.2rem;
+  border-radius: 99px;
+  background: var(--lime);
+  font-family: var(--sans);
+  font-size: .67rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.home-page .game-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.6rem, 4vw, 4rem);
+  border-radius: 1.15rem;
+  background: var(--violet);
+  color: #17151e;
+}
+
+.home-page .game-kicker { color: rgba(23, 21, 30, .65); font-weight: 700; }
+
+.home-page .game-copy h2 {
+  color: #17151e;
+  font-family: var(--sans);
+  font-size: clamp(3.6rem, 6vw, 6.2rem);
+  font-weight: 850;
+  letter-spacing: -.09em;
+  line-height: .83;
+  text-transform: uppercase;
+}
+
+.home-page .game-copy h2 em { color: #9c3d2c; font-weight: 850; }
+.home-page .game-subtitle { margin: -.25rem 0 .8rem; color: #9c3d2c; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.home-page .game-description { color: rgba(23, 21, 30, .78); }
+.home-page .game-meta { gap: .45rem; }
+.home-page .game-meta span { border-color: rgba(23, 21, 30, .3); border-radius: 99px; font-weight: 650; }
+.home-page .text-link { border-color: #17151e; color: #17151e; font-weight: 700; }
+
+.home-page .manifesto {
+  margin: 0 5vw;
+  padding: clamp(3rem, 7vw, 6.7rem);
+  border: 1px solid rgba(190, 179, 255, .28);
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(190, 179, 255, .2), transparent 25%),
+    linear-gradient(135deg, #1a1b22, #111215 68%);
+}
+
+.home-page .manifesto h2 {
+  max-width: 16ch;
+  font-family: var(--sans);
+  font-size: clamp(2.8rem, 6vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: .98;
+}
+
+.home-page .manifesto h2 em { color: var(--violet); }
+
+.home-page .principle-grid { gap: 1rem; }
+
+.home-page .principle {
+  min-height: 20rem;
+  padding: 1.4rem;
+  border: 0;
+  border-radius: 1.2rem;
+  color: #17151e;
+}
+
+.home-page .principle:nth-child(1) { background: var(--violet); }
+.home-page .principle:nth-child(2) { background: var(--lime); }
+.home-page .principle:nth-child(3) { background: #e67a54; }
+.home-page .principle-index { color: rgba(23, 21, 30, .62); font-weight: 700; }
+.home-page .principle-symbol { color: #17151e; }
+.home-page .principle h3 {
+  margin-top: 4.4rem;
+  color: #17151e;
+  font-family: var(--sans);
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+}
+.home-page .principle p { color: rgba(23, 21, 30, .76); }
+.home-page .principle:hover { border-color: transparent; transform: translateY(-.5rem) rotate(-.4deg); }
+
+.home-page .waitlist {
+  margin: 5rem 5vw;
+  padding: clamp(2rem, 6vw, 5rem);
+  border: 1px solid rgba(190, 179, 255, .4);
+  border-radius: 2rem;
+  background: var(--violet);
+  color: #17151e;
+}
+
+.home-page .waitlist .eyebrow { color: rgba(23, 21, 30, .72); }
+.home-page .waitlist .eyebrow-mark { background: #a63e2d; }
+.home-page .waitlist h2 { font-family: var(--sans); font-weight: 850; letter-spacing: -.085em; text-transform: uppercase; }
+.home-page .waitlist h2 em { color: #983b2d; }
+.home-page .waitlist-copy > p:last-child { color: rgba(23, 21, 30, .76); }
+
+.home-page .waitlist-stamp {
+  top: 1.2rem;
+  right: 1.4rem;
+  width: 7rem;
+  height: 7rem;
+  border-color: rgba(23, 21, 30, .55);
+  color: #17151e;
+}
+
+.home-page .waitlist-stamp b { color: #9c3d2c; }
+
+.home-page .signup-form {
+  padding: 2rem;
+  border-radius: 1.2rem;
+  background: #15161a;
+  color: var(--cream);
+}
+
+.home-page .signup-form input { border-color: rgba(239, 230, 212, .4); }
+.home-page .signup-form input:focus { border-color: var(--lime); box-shadow: 0 1px 0 var(--lime); }
+.home-page .button-light { border-radius: .65rem; background: var(--lime); font-weight: 750; }
+.home-page .button-light:hover { background: #f0d477; }
+
+.home-page .site-footer { background: #08090b; }
+
+.games-page .page-hero { background: #101115; }
+.games-page .page-hero h1 { font-family: var(--sans); font-weight: 850; text-transform: uppercase; }
+.games-page .page-hero h1 em { color: var(--violet); }
+.games-page .page-content { background: var(--night); color: var(--cream); }
+.games-page .page-content .section-heading { border-color: rgba(239, 230, 212, .2); }
+.games-page .page-content .eyebrow { color: var(--cream); }
+.games-page .page-content .section-count { color: rgba(239, 230, 212, .48); }
+.games-page .game-page-card { gap: 1rem; padding: 1rem; border-radius: 1.7rem; background: var(--panel); }
+.games-page .game-page-art { border-radius: 1.15rem; }
+.games-page .game-page-copy { padding: clamp(1.5rem, 4vw, 4rem); border-radius: 1.15rem; background: var(--violet); }
+.games-page .game-page-copy h2 { font-family: var(--sans); font-weight: 850; text-transform: uppercase; }
+.games-page .game-page-copy h2 em { color: #9c3d2c; font-weight: 850; }
+.games-page .game-subtitle { margin: -.3rem 0 .8rem; color: #9c3d2c; font-size: .68rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.games-page .game-page-copy > p { color: rgba(23, 21, 30, .76); }
+.games-page .detail-list { border-color: rgba(23, 21, 30, .25); }
+.games-page .detail-row { border-color: rgba(23, 21, 30, .25); }
+.games-page .detail-row span:first-child { color: rgba(23, 21, 30, .62); }
+.games-page .detail-row span:last-child { color: #17151e; }
+.games-page .game-page-copy .text-link { border-color: #17151e; color: #17151e; }
+.games-page .story-section { border-color: rgba(239, 230, 212, .2); background: #15161a; color: var(--cream); }
+.games-page .story-label { color: var(--violet); }
+.games-page .story-copy h2 { color: var(--cream); }
+.games-page .story-copy h2 em { color: var(--violet); }
+.games-page .story-copy p { color: rgba(239, 230, 212, .72); }
+.games-page .value-list article { border-color: rgba(239, 230, 212, .2); }
+.games-page .value-list h3 { color: var(--cream); }
+.games-page .value-list p { color: rgba(239, 230, 212, .68); }
+
+@media (max-width: 900px) {
+  .home-page .game-feature { grid-template-columns: 1fr 1fr; }
+  .home-page .principle { min-height: 18rem; }
+  .home-page .waitlist,
+  .home-page .manifesto { margin-right: 4vw; margin-left: 4vw; }
+}
+
+@media (max-width: 680px) {
+  .home-page .hero h1 { font-size: clamp(3rem, 11vw, 4.2rem); }
+  .home-page .hero-copy { width: 100%; }
+  .home-page .game-feature { grid-template-columns: 1fr; padding: .65rem; border-radius: 1.25rem; }
+  .home-page .game-art { min-height: 0; aspect-ratio: 1.1; }
+  .home-page .game-copy { padding: 1.8rem; }
+  .home-page .manifesto { padding: 2.6rem 1.5rem; border-radius: 1.25rem; }
+  .home-page .principle-grid { gap: .75rem; }
+  .home-page .principle { min-height: 15rem; padding: 1.2rem; border-radius: 1rem; }
+  .home-page .principle h3 { margin-top: 2.8rem; }
+  .home-page .waitlist { gap: 1rem; margin: 3rem 4vw; padding: 1.5rem; border-radius: 1.25rem; }
+  .home-page .signup-form { padding: 1.2rem; }
+  .home-page .waitlist-stamp { top: .8rem; right: .8rem; width: 5.2rem; height: 5.2rem; font-size: .4rem; }
+  .games-page .game-page-card { grid-template-columns: 1fr; padding: .65rem; border-radius: 1.25rem; }
+  .games-page .game-page-art { aspect-ratio: 1.1; }
+  .games-page .game-page-copy { padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .principle:hover { transform: none; }
+  .home-page .site-header .primary-nav .nav-cta:hover { transform: none; }
+}
+
+.game-landing { overflow-x: clip; color: var(--cream); }
+.game-landing .site-header { position: absolute; z-index: 4; top: 2rem; right: 0; left: 0; border-color: transparent; background: transparent; }
+.game-landing .wordmark,
+.game-landing .primary-nav a { color: var(--cream); }
+.game-landing .primary-nav { padding: .65rem; border: 1px solid rgba(239, 230, 212, .14); border-radius: 0 0 0 1.1rem; background: rgba(12, 13, 16, .78); backdrop-filter: blur(14px); }
+.game-landing .primary-nav .nav-cta { border: 0; border-radius: 99px; background: var(--lime); color: #141319; font-weight: 750; }
+.game-landing .primary-nav .nav-cta:hover { background: var(--violet); color: #141319; }
+.game-landing .menu-toggle { color: var(--cream); }
+.game-landing .menu-icon i { background: var(--cream); }
+.game-landing .site-footer { background: #08090b; }
+
+.thaalam-hero {
+  position: relative;
+  display: flex;
+  min-height: min(60rem, calc(100svh - 2rem));
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101311;
+}
+
+.thaalam-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at var(--spot-x, 70%) var(--spot-y, 45%), rgba(216, 240, 119, .12), transparent 30%),
+    #101311;
+}
+
+.thaalam-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: .76;
+  transform: translate3d(var(--drift-x, 0), var(--drift-y, 0), 0) scale(1.025);
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+  animation: thaalam-image-arrive 1.5s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.thaalam-art::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0c0d10 0%, rgba(12, 13, 16, .94) 27%, rgba(12, 13, 16, .58) 51%, rgba(12, 13, 16, .08) 100%),
+    linear-gradient(0deg, #0c0d10 0%, transparent 25%, transparent 82%, rgba(12, 13, 16, .56));
+  content: "";
+  pointer-events: none;
+}
+
+.thaalam-hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(78%, 75rem);
+  padding: 9rem 4vw 8rem 8.2vw;
+}
+
+.thaalam-hero-copy .eyebrow { color: rgba(239, 230, 212, .75); }
+.thaalam-hero h1 {
+  margin: 2rem 0 1.6rem;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: clamp(5rem, 11vw, 11.5rem);
+  font-weight: 900;
+  letter-spacing: -.105em;
+  line-height: .78;
+  text-transform: uppercase;
+}
+
+.thaalam-hero h1 .title-period { color: var(--lime); }
+.thaalam-hero h1 em { color: var(--lime); font-size: .33em; font-style: normal; font-weight: 700; letter-spacing: -.045em; }
+
+.thaalam-deck {
+  max-width: 33rem;
+  margin: 0;
+  color: rgba(239, 230, 212, .76);
+  font-size: clamp(.9rem, 1.2vw, 1.05rem);
+  line-height: 1.8;
+}
+
+.thaalam-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; margin-top: 2.2rem; }
+.thaalam-button {
+  display: inline-flex;
+  min-height: 3.4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0 1.2rem;
+  border-radius: 99px;
+  background: var(--lime);
+  color: #11140f;
+  font-size: .72rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .25s, background .25s;
+}
+
+.thaalam-button:hover { transform: translateY(-3px); background: var(--violet); }
+.thaalam-text-link { color: var(--cream); font-size: .72rem; text-decoration-color: rgba(239, 230, 212, .55); text-underline-offset: .35rem; }
+.thaalam-status { position: absolute; right: 8.2vw; bottom: 2rem; z-index: 2; display: flex; gap: 1.5rem; color: rgba(239, 230, 212, .65); font-size: .55rem; letter-spacing: .14em; }
+.thaalam-status span:first-child { color: var(--lime); }
+.thaalam-coordinate { position: absolute; top: 8rem; right: 1.2rem; z-index: 2; color: rgba(239, 230, 212, .55); font-size: .52rem; letter-spacing: .17em; writing-mode: vertical-rl; }
+.thaalam-ghost {
+  position: absolute;
+  right: -3vw;
+  bottom: 15%;
+  z-index: 1;
+  color: transparent;
+  font-family: var(--sans);
+  font-size: clamp(8rem, 22vw, 24rem);
+  font-weight: 900;
+  letter-spacing: -.11em;
+  line-height: .72;
+  opacity: .4;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(216, 240, 119, .34);
+  pointer-events: none;
+  animation: thaalam-word-drift 14s ease-in-out infinite alternate;
+}
+
+.game-landing .sound-toggle { top: 7rem; }
+
+.thaalam-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: .55fr 1.45fr;
+  gap: 5vw;
+  overflow: hidden;
+  padding: 7rem 9vw;
+  background: #14161a;
+}
+
+.thaalam-intro-label { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
+.thaalam-intro-label .eyebrow { color: var(--lime); }
+.thaalam-intro-label > span { color: rgba(239, 230, 212, .45); font-size: .6rem; letter-spacing: .15em; }
+.thaalam-intro-copy h2 { margin: 0; font-family: var(--sans); font-size: clamp(3rem, 7vw, 7rem); font-weight: 850; letter-spacing: -.08em; line-height: .91; }
+.thaalam-intro-copy h2 em { color: var(--lime); font-style: normal; }
+.thaalam-intro-copy > p { max-width: 35rem; margin: 2rem 0 0; color: rgba(239, 230, 212, .7); font-size: .93rem; line-height: 1.9; }
+.thaalam-orbit { position: absolute; top: 3rem; right: 8vw; display: grid; width: 8rem; aspect-ratio: 1; place-items: center; border: 1px solid rgba(216, 240, 119, .45); border-radius: 50%; color: var(--lime); font-size: .43rem; letter-spacing: .1em; animation: thaalam-orbit 22s linear infinite; }
+
+.thaalam-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 5rem 5vw; background: #0c0d10; }
+.thaalam-pillar { position: relative; min-height: 23rem; padding: 1.6rem; overflow: hidden; border-radius: 1.2rem; background: var(--violet); color: #17151e; transition: transform .35s ease; }
+.thaalam-pillar:nth-child(2) { background: var(--lime); }
+.thaalam-pillar:nth-child(3) { background: #e67a54; }
+.thaalam-pillar:hover { transform: translateY(-.55rem) rotate(-.5deg); }
+.thaalam-pillar-index { position: relative; z-index: 1; font-size: .57rem; font-weight: 750; letter-spacing: .13em; }
+.thaalam-pillar-mark { position: absolute; top: .7rem; right: 1.2rem; font-family: var(--serif); font-size: 4rem; opacity: .6; }
+.thaalam-pillar h2 { position: relative; z-index: 1; margin: 6rem 0 1rem; font-family: var(--sans); font-size: clamp(2rem, 3.5vw, 3.4rem); font-weight: 850; letter-spacing: -.075em; line-height: .9; }
+.thaalam-pillar p { position: relative; z-index: 1; max-width: 20rem; margin: 0; color: rgba(23, 21, 30, .75); font-size: .84rem; line-height: 1.75; }
+
+.thaalam-outro {
+  position: relative;
+  min-height: 32rem;
+  padding: 6rem 9vw;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 50%, rgba(216, 240, 119, .2), transparent 25%),
+    #15161a;
+}
+
+.thaalam-outro .eyebrow { color: var(--lime); }
+.thaalam-outro h2 { position: relative; z-index: 1; margin: 2rem 0 1rem; font-family: var(--sans); font-size: clamp(3.5rem, 8vw, 8rem); font-weight: 850; letter-spacing: -.09em; line-height: .84; text-transform: uppercase; }
+.thaalam-outro h2 em { color: var(--lime); font-style: normal; }
+.thaalam-outro > p:not(.eyebrow) { position: relative; z-index: 1; max-width: 27rem; margin: 1.4rem 0 1.8rem; color: rgba(239, 230, 212, .7); font-size: .9rem; line-height: 1.8; }
+.thaalam-outro-mark { position: absolute; right: 8vw; bottom: -7rem; color: transparent; font-family: var(--serif); font-size: 30rem; font-style: italic; line-height: 1; opacity: .16; -webkit-text-stroke: 1px var(--lime); }
+
+.game-landing .reveal-section { opacity: 0; transform: translateY(2rem); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.game-landing .reveal-section.is-visible { opacity: 1; transform: none; }
+
+@keyframes thaalam-image-arrive {
+  from { opacity: .25; transform: scale(1.09); }
+  to { opacity: .76; transform: scale(1.025); }
+}
+
+@keyframes thaalam-word-drift {
+  from { transform: translateX(1.5rem); }
+  to { transform: translateX(-1.5rem); }
+}
+
+@keyframes thaalam-orbit { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .thaalam-hero-copy { width: 88%; padding-left: 6vw; }
+  .thaalam-intro { grid-template-columns: .7fr 1.3fr; padding-right: 6vw; padding-left: 6vw; }
+  .thaalam-pillars { padding-right: 4vw; padding-left: 4vw; }
+  .thaalam-pillar { min-height: 20rem; padding: 1.2rem; }
+}
+
+@media (max-width: 680px) {
+  .game-landing .site-header { top: 1.8rem; min-height: 4.6rem; background: rgba(12, 13, 16, .8); backdrop-filter: blur(14px); }
+  .game-landing .primary-nav { padding: .4rem 5vw 1rem; border: 0; border-bottom: 1px solid rgba(239, 230, 212, .15); border-radius: 0; background: #101115; }
+  .thaalam-hero { min-height: 49rem; align-items: flex-start; }
+  .thaalam-hero-copy { width: 100%; padding: 8.7rem 7vw 8rem; }
+  .thaalam-hero-copy .eyebrow { font-size: .56rem; }
+  .thaalam-hero h1 { margin-top: 2.5rem; font-size: clamp(3.6rem, 13vw, 5.2rem); }
+  .thaalam-deck { max-width: 23rem; font-size: .88rem; }
+  .thaalam-art > img { object-position: 63% center; }
+  .thaalam-art::after { background: linear-gradient(90deg, rgba(12, 13, 16, .94), rgba(12, 13, 16, .38)), linear-gradient(0deg, #0c0d10, transparent 35%); }
+  .thaalam-ghost { right: -2rem; bottom: 12%; font-size: 27vw; }
+  .thaalam-status { right: 7vw; bottom: 1.5rem; left: 7vw; justify-content: space-between; gap: .5rem; font-size: .45rem; }
+  .thaalam-coordinate { display: none; }
+  .game-landing .sound-toggle { top: auto; right: 7vw; bottom: 5rem; }
+  .thaalam-intro { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 7vw; }
+  .thaalam-intro-label { flex-direction: row; align-items: center; }
+  .thaalam-orbit { top: 2rem; right: 7vw; width: 5rem; font-size: .34rem; }
+  .thaalam-pillars { grid-template-columns: 1fr; gap: .75rem; padding: 2rem 4vw; }
+  .thaalam-pillar { min-height: 16rem; padding: 1.3rem; }
+  .thaalam-pillar h2 { margin-top: 3.5rem; font-size: 2.6rem; }
+  .thaalam-outro { min-height: 28rem; padding: 4rem 7vw; }
+  .thaalam-outro-mark { right: -1rem; bottom: -3rem; font-size: 17rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thaalam-art > img,
+  .thaalam-ghost,
+  .thaalam-orbit { animation: none; }
+  .thaalam-pillar:hover { transform: none; }
+  .game-landing .reveal-section { opacity: 1; transform: none; }
+  .thaalam-button:hover { transform: none; }
 }
