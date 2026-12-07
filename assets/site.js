@@ -5,6 +5,53 @@ const soundToggle = document.querySelector("[data-sound-toggle]");
 const soundLabel = document.querySelector("[data-sound-label]");
 let soundContext;
 let soundEnabled = false;
+let soundBed;
+
+const startSoundBed = () => {
+  if (!soundContext || soundBed) return;
+
+  const now = soundContext.currentTime;
+  const output = soundContext.createGain();
+  const filter = soundContext.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 900;
+  output.gain.setValueAtTime(0.0001, now);
+  output.gain.linearRampToValueAtTime(0.11, now + 1.2);
+  filter.connect(output);
+  output.connect(soundContext.destination);
+
+  const notes = [73.42, 110, 146.83, 220];
+  const levels = [0.36, 0.18, 0.1, 0.035];
+  const oscillators = notes.map((frequency, index) => {
+    const oscillator = soundContext.createOscillator();
+    const noteGain = soundContext.createGain();
+    oscillator.type = index === 0 ? "sine" : "triangle";
+    oscillator.frequency.value = frequency;
+    noteGain.gain.value = levels[index];
+    oscillator.connect(noteGain);
+    noteGain.connect(filter);
+    oscillator.start(now);
+    return oscillator;
+  });
+
+  soundBed = { filter, output, oscillators };
+};
+
+const stopSoundBed = () => {
+  if (!soundContext || !soundBed) return;
+
+  const bed = soundBed;
+  soundBed = undefined;
+  const now = soundContext.currentTime;
+  bed.output.gain.cancelScheduledValues(now);
+  bed.output.gain.setTargetAtTime(0.0001, now, 0.12);
+  bed.oscillators.forEach((oscillator) => oscillator.stop(now + 0.55));
+  window.setTimeout(() => {
+    bed.oscillators.forEach((oscillator) => oscillator.disconnect());
+    bed.filter.disconnect();
+    bed.output.disconnect();
+  }, 650);
+};
 
 const playSoundCue = () => {
   if (!soundEnabled || !soundContext) return;
@@ -12,18 +59,18 @@ const playSoundCue = () => {
   const now = soundContext.currentTime;
   const tone = soundContext.createOscillator();
   const toneGain = soundContext.createGain();
-  tone.type = "sine";
-  tone.frequency.setValueAtTime(116, now);
-  tone.frequency.exponentialRampToValueAtTime(48, now + 0.16);
+  tone.type = "triangle";
+  tone.frequency.setValueAtTime(220, now);
+  tone.frequency.exponentialRampToValueAtTime(82, now + 0.19);
   toneGain.gain.setValueAtTime(0.0001, now);
-  toneGain.gain.exponentialRampToValueAtTime(0.12, now + 0.012);
-  toneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+  toneGain.gain.exponentialRampToValueAtTime(0.24, now + 0.012);
+  toneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
   tone.connect(toneGain);
   toneGain.connect(soundContext.destination);
   tone.start(now);
-  tone.stop(now + 0.24);
+  tone.stop(now + 0.31);
 
-  const noiseBuffer = soundContext.createBuffer(1, soundContext.sampleRate * 0.055, soundContext.sampleRate);
+  const noiseBuffer = soundContext.createBuffer(1, soundContext.sampleRate * 0.07, soundContext.sampleRate);
   const noiseData = noiseBuffer.getChannelData(0);
   for (let index = 0; index < noiseData.length; index += 1) {
     noiseData[index] = (Math.random() * 2 - 1) * (1 - index / noiseData.length);
@@ -33,15 +80,15 @@ const playSoundCue = () => {
   const noiseGain = soundContext.createGain();
   noise.buffer = noiseBuffer;
   noiseFilter.type = "lowpass";
-  noiseFilter.frequency.value = 1400;
+  noiseFilter.frequency.value = 1900;
   noiseGain.gain.setValueAtTime(0.0001, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.045, now + 0.008);
-  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+  noiseGain.gain.exponentialRampToValueAtTime(0.075, now + 0.008);
+  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
   noise.connect(noiseFilter);
   noiseFilter.connect(noiseGain);
   noiseGain.connect(soundContext.destination);
   noise.start(now);
-  noise.stop(now + 0.065);
+  noise.stop(now + 0.085);
 };
 
 if (soundToggle instanceof HTMLButtonElement) {
@@ -57,22 +104,24 @@ if (soundToggle instanceof HTMLButtonElement) {
       try {
         soundContext ??= new AudioContextConstructor();
         if (soundContext.state === "suspended") await soundContext.resume();
+        startSoundBed();
       } catch {
         if (soundLabel) soundLabel.textContent = "Sound unavailable";
-        soundToggle.setAttribute("aria-label", "Sound effects are unavailable in this browser");
+        soundToggle.setAttribute("aria-label", "Sound is unavailable in this browser");
         return;
       }
       soundEnabled = true;
       soundToggle.setAttribute("aria-pressed", "true");
-      soundToggle.setAttribute("aria-label", "Turn sound effects off");
+      soundToggle.setAttribute("aria-label", "Turn ambient sound and effects off");
       if (soundLabel) soundLabel.textContent = "Sound on";
       playSoundCue();
       return;
     }
 
     soundEnabled = false;
+    stopSoundBed();
     soundToggle.setAttribute("aria-pressed", "false");
-    soundToggle.setAttribute("aria-label", "Turn sound effects on");
+    soundToggle.setAttribute("aria-label", "Turn ambient sound and effects on");
     if (soundLabel) soundLabel.textContent = "Sound off";
   });
 }

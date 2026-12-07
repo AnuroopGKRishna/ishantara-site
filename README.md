@@ -14,4 +14,4 @@ The signup form opens a prefilled email to `contact@ishantara.com`. It does not 
 
 ## Motion and sound
 
-The homepage uses CSS and JavaScript for its motion effects. Optional interface sound cues are synthesized in the visitor's browser with the Web Audio API; sound is off by default and only starts after the visitor enables it. No audio is recorded or sent.
+The homepage and game landing page use CSS and JavaScript for motion effects. Optional ambient sound and interface cues are synthesized locally in the visitor's browser with the Web Audio API. Sound is off until the visitor turns it on; no audio is recorded, stored or sent.
