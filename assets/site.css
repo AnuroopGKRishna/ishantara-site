@@ -1004,7 +1004,7 @@ body.game-landing {
 .vajra-hero-copy {
   position: relative;
   z-index: 2;
-  width: min(78%, 75rem);
+  width: min(58%, 75rem);
   padding: 9rem 4vw 8rem 8.2vw;
 }
 
@@ -1022,6 +1022,14 @@ body.game-landing {
 
 .vajra-hero h1 .title-period { color: var(--lime); }
 .vajra-hero h1 em { color: var(--lime); font-size: .33em; font-style: normal; font-weight: 700; letter-spacing: -.045em; }
+
+.vajra-hero-copy > .eyebrow,
+.vajra-hero h1,
+.vajra-deck,
+.vajra-actions { animation: arrive-up .8s cubic-bezier(.2, .75, .2, 1) both; }
+.vajra-hero h1 { animation-delay: .12s; }
+.vajra-deck { animation-delay: .24s; }
+.vajra-actions { animation-delay: .36s; }
 
 .vajra-deck {
   max-width: 33rem;
@@ -1072,6 +1080,58 @@ body.game-landing {
 }
 
 .game-landing .sound-toggle { top: 7rem; }
+
+.vajra-art > img { position: absolute; inset: 0; }
+.vajra-art.is-live > img { opacity: 0; animation: none; }
+.vajra-stage {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .9s cubic-bezier(.2, .7, .2, 1);
+}
+.vajra-art.is-live .vajra-stage { opacity: 1; }
+.vajra-stage canvas { display: block; width: 100%; height: 100%; }
+.vajra-art::after { z-index: 2; }
+
+.vajra-stage-label {
+  position: absolute;
+  z-index: 3;
+  top: 9.2rem;
+  right: 8.2vw;
+  display: grid;
+  gap: .55rem;
+  color: rgba(239, 230, 212, .62);
+  font-size: .52rem;
+  letter-spacing: .16em;
+  text-align: right;
+}
+.vajra-stage-label strong { color: var(--lime); font-size: .62rem; font-weight: 700; }
+
+.fight-replay {
+  position: absolute;
+  z-index: 3;
+  top: 10.5rem;
+  right: 8.2vw;
+  display: inline-flex;
+  min-height: 2.6rem;
+  align-items: center;
+  gap: .55rem;
+  padding: 0 .85rem;
+  border: 1px solid rgba(239, 230, 212, .25);
+  border-radius: 99px;
+  background: rgba(12, 13, 16, .6);
+  color: var(--cream);
+  font: inherit;
+  font-size: .62rem;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: border-color .2s, color .2s, background .2s;
+}
+.fight-replay[hidden] { display: none; }
+.fight-replay > span { color: var(--lime); font-size: 1rem; }
+.fight-replay:hover,
+.fight-replay:focus-visible { border-color: var(--lime); background: rgba(12, 13, 16, .9); color: var(--lime); }
 
 .vajra-intro {
   position: relative;
@@ -1133,7 +1193,7 @@ body.game-landing {
 @keyframes vajra-orbit { to { transform: rotate(360deg); } }
 
 @media (max-width: 900px) {
-  .vajra-hero-copy { width: 88%; padding-left: 6vw; }
+  .vajra-hero-copy { width: 68%; padding-left: 6vw; }
   .vajra-intro { grid-template-columns: .7fr 1.3fr; padding-right: 6vw; padding-left: 6vw; }
   .vajra-pillars { padding-right: 4vw; padding-left: 4vw; }
   .vajra-pillar { min-height: 20rem; padding: 1.2rem; }
@@ -1149,6 +1209,9 @@ body.game-landing {
   .vajra-deck { max-width: 23rem; font-size: .88rem; }
   .vajra-art > img { object-position: 63% center; }
   .vajra-art::after { background: linear-gradient(90deg, rgba(12, 13, 16, .94), rgba(12, 13, 16, .38)), linear-gradient(0deg, #0c0d10, transparent 35%); }
+  .vajra-stage-label { top: auto; right: 7vw; bottom: 13rem; font-size: .43rem; }
+  .vajra-stage-label strong { font-size: .5rem; }
+  .fight-replay { top: auto; right: 7vw; bottom: 8.1rem; min-height: 2.35rem; font-size: .57rem; }
   .vajra-ghost { right: -2rem; bottom: 12%; font-size: 27vw; }
   .vajra-status { right: 7vw; bottom: 1.5rem; left: 7vw; justify-content: space-between; gap: .5rem; font-size: .45rem; }
   .vajra-coordinate { display: none; }
@@ -1166,7 +1229,11 @@ body.game-landing {
 @media (prefers-reduced-motion: reduce) {
   .vajra-art > img,
   .vajra-ghost,
-  .vajra-orbit { animation: none; }
+  .vajra-orbit,
+  .vajra-hero-copy > .eyebrow,
+  .vajra-hero h1,
+  .vajra-deck,
+  .vajra-actions { animation: none; }
   .vajra-pillar:hover { transform: none; }
   .game-landing .reveal-section { opacity: 1; transform: none; }
   .vajra-button:hover { transform: none; }

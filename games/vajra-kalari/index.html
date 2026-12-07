@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Vajra Kalari — Ishantra</title>
   <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/vajra-fight.bundle.js"></script>
 </head>
 <body class="game-landing">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,6 +42,8 @@
     <section class="vajra-hero" aria-labelledby="vajra-title">
       <div class="vajra-art">
         <img src="/assets/vajra-arena.svg" alt="Original arena artwork showing two Kalaripayattu-inspired fighters facing off.">
+        <div class="vajra-stage" id="vajra-scene" data-vajra-scene role="img" aria-label="Animated 3D choreography: a sword strike is blocked by a paricha shield, followed by an urumi counter."></div>
+        <div class="vajra-stage-label" aria-hidden="true"><span>FIGHT STUDY / 01</span><strong data-fight-phase>THE CHALLENGE</strong></div>
       </div>
       <span class="vajra-ghost" aria-hidden="true">VAJRA</span>
       <div class="vajra-hero-copy">
@@ -57,6 +60,9 @@
       <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false" aria-label="Turn ambient sound and effects on">
         <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span data-sound-label>Sound off</span>
+      </button>
+      <button class="fight-replay" type="button" data-fight-replay aria-controls="vajra-scene" aria-label="Replay the fight choreography" hidden>
+        <span aria-hidden="true">↻</span> Replay exchange
       </button>
     </section>
 

@@ -91,6 +91,10 @@ const playSoundCue = () => {
   noise.stop(now + 0.085);
 };
 
+window.addEventListener("vajra:impact", () => {
+  playSoundCue();
+});
+
 if (soundToggle instanceof HTMLButtonElement) {
   soundToggle.addEventListener("click", async () => {
     if (!soundEnabled) {

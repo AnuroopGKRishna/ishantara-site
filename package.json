@@ -1,0 +1,12 @@
+{
+  "name": "ishantara-site",
+  "private": true,
+  "description": "Static Ishantra Studio website with a locally bundled Three.js scene.",
+  "scripts": {
+    "build:arena": "esbuild src/vajra-fight.js --bundle --minify --format=esm --outfile=assets/vajra-fight.bundle.js && node scripts/trim-bundle-whitespace.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}
