@@ -11,3 +11,7 @@ The repository is public, so it can use GitHub Pages on GitHub Free. The `CNAME`
 ## Waitlist
 
 The signup form opens a prefilled email to `contact@ishantara.com`. It does not submit or store visitor details on the site. Connect a mailing-list provider before replacing this with a server-backed signup form.
+
+## Motion and sound
+
+The homepage uses CSS and JavaScript for its motion effects. Optional interface sound cues are synthesized in the visitor's browser with the Web Audio API; sound is off by default and only starts after the visitor enables it. No audio is recorded or sent.

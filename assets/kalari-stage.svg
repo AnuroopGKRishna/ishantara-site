@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1440" fill="none">
+  <title>A Kalaripayattu-inspired movement study</title>
+  <defs>
+    <linearGradient id="ground" x1="120" y1="170" x2="1090" y2="1370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D45D3D"/>
+      <stop offset=".48" stop-color="#963C2E"/>
+      <stop offset="1" stop-color="#301F1B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 600 -510 0 654 565)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6D38A"/>
+      <stop offset=".68" stop-color="#E9A64C"/>
+      <stop offset="1" stop-color="#C76B3E"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="600" y1="0" x2="600" y2="1440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1612" stop-opacity=".08"/>
+      <stop offset=".7" stop-color="#0B1612" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#0B1612" stop-opacity=".8"/>
+    </linearGradient>
+    <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".65" fill="#FFF2D7" fill-opacity=".29"/>
+    </pattern>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" stroke="#F4EBD9" stroke-opacity=".09"/>
+    </pattern>
+    <filter id="soft-shadow" x="290" y="350" width="670" height="800" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+  <path fill="#101A15" d="M0 0h1200v1440H0z"/>
+  <path fill="url(#ground)" d="M0 0h1200v1440H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v1440H0z"/>
+  <circle cx="654" cy="540" r="435" fill="#E9924C" fill-opacity=".14" filter="url(#soft-shadow)"/>
+  <circle cx="654" cy="540" r="378" fill="url(#glow)"/>
+  <circle cx="654" cy="540" r="407" stroke="#F8E8C8" stroke-opacity=".62" stroke-width="1.5"/>
+  <circle cx="654" cy="540" r="430" stroke="#F8E8C8" stroke-opacity=".26"/>
+  <circle cx="654" cy="540" r="350" stroke="#9D462F" stroke-opacity=".25" stroke-dasharray="2 12"/>
+  <path d="M97 376c184 47 317 146 403 300M1102 315C957 416 858 524 804 673M66 1038c218-143 394-282 526-468M1138 1028c-236-79-378-209-478-378" stroke="#F7E5C1" stroke-opacity=".52" stroke-width="2"/>
+  <path d="M114 398c162 47 275 133 353 260M1080 349c-122 87-211 183-267 294M103 1019c207-133 366-254 489-425M1091 1010c-216-73-351-190-446-337" stroke="#F2C66D" stroke-linecap="round" stroke-width="5"/>
+  <path d="M0 1082c207-65 401-86 598-43 225 48 405 44 602-39v440H0v-358Z" fill="#15241D"/>
+  <path d="M0 1143c228-54 392-64 597-24 233 45 416 41 603-25" stroke="#E8B35D" stroke-opacity=".74" stroke-width="2"/>
+  <path d="M0 1200c215-39 401-39 594 0 225 45 417 40 606-14M0 1260c216-30 408-23 596 13 224 43 417 39 604 4" stroke="#F4EBD9" stroke-opacity=".18"/>
+  <path d="M328 1024c67-84 158-126 274-126s207 42 274 126M268 1058c82-116 193-174 334-174s252 58 334 174" stroke="#F3D28C" stroke-opacity=".52" stroke-width="2"/>
+  <path d="M0 0h1200v1440H0z" fill="url(#edge)"/>
+  <g transform="translate(93 226) scale(1.16)">
+    <path d="m477 328 51 24 40 77-24 43 7 59 44 53-22 22-67-35-44-44-37 14-13 67-51 63-35-11 38-79 4-75-45-21-66 37-41-22 58-53 53-41 22-85 58-48 40 11 31 44-1 35Z" fill="#122019"/>
+    <path d="m521 352 72-66 17 10-46 88M405 541l-74 47-8-20 66-77M505 638l-20 102-23-8 5-104M535 520l91 12 1 21-93-7" stroke="#122019" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"/>
+    <path d="m567 382 74-114" stroke="#F4EBD9" stroke-linecap="round" stroke-width="5"/>
+    <circle cx="525" cy="323" r="15" fill="#122019"/>
+  </g>
+  <path d="M75 100h110M75 100v110m1050-110h-110m110 0v110M75 1340h110m-110 0v-110m1050 110h-110m110 0v-110" stroke="#F4EBD9" stroke-opacity=".68" stroke-width="2"/>
+  <path d="M176 76h52m744 0h52M176 1364h52m744 0h52" stroke="#F2C66D" stroke-opacity=".75" stroke-width="2"/>
+  <rect width="1200" height="1440" fill="url(#grain)" opacity=".34"/>
+</svg>

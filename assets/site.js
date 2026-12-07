@@ -1,5 +1,141 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
+const heroVisual = document.querySelector(".hero-visual");
+const soundToggle = document.querySelector("[data-sound-toggle]");
+const soundLabel = document.querySelector("[data-sound-label]");
+let soundContext;
+let soundEnabled = false;
+
+const playSoundCue = () => {
+  if (!soundEnabled || !soundContext) return;
+
+  const now = soundContext.currentTime;
+  const tone = soundContext.createOscillator();
+  const toneGain = soundContext.createGain();
+  tone.type = "sine";
+  tone.frequency.setValueAtTime(116, now);
+  tone.frequency.exponentialRampToValueAtTime(48, now + 0.16);
+  toneGain.gain.setValueAtTime(0.0001, now);
+  toneGain.gain.exponentialRampToValueAtTime(0.12, now + 0.012);
+  toneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+  tone.connect(toneGain);
+  toneGain.connect(soundContext.destination);
+  tone.start(now);
+  tone.stop(now + 0.24);
+
+  const noiseBuffer = soundContext.createBuffer(1, soundContext.sampleRate * 0.055, soundContext.sampleRate);
+  const noiseData = noiseBuffer.getChannelData(0);
+  for (let index = 0; index < noiseData.length; index += 1) {
+    noiseData[index] = (Math.random() * 2 - 1) * (1 - index / noiseData.length);
+  }
+  const noise = soundContext.createBufferSource();
+  const noiseFilter = soundContext.createBiquadFilter();
+  const noiseGain = soundContext.createGain();
+  noise.buffer = noiseBuffer;
+  noiseFilter.type = "lowpass";
+  noiseFilter.frequency.value = 1400;
+  noiseGain.gain.setValueAtTime(0.0001, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.045, now + 0.008);
+  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+  noise.connect(noiseFilter);
+  noiseFilter.connect(noiseGain);
+  noiseGain.connect(soundContext.destination);
+  noise.start(now);
+  noise.stop(now + 0.065);
+};
+
+if (soundToggle instanceof HTMLButtonElement) {
+  soundToggle.addEventListener("click", async () => {
+    if (!soundEnabled) {
+      const AudioContextConstructor = window.AudioContext;
+      if (!AudioContextConstructor) {
+        if (soundLabel) soundLabel.textContent = "Sound unavailable";
+        soundToggle.setAttribute("aria-label", "Sound effects are unavailable in this browser");
+        return;
+      }
+
+      try {
+        soundContext ??= new AudioContextConstructor();
+        if (soundContext.state === "suspended") await soundContext.resume();
+      } catch {
+        if (soundLabel) soundLabel.textContent = "Sound unavailable";
+        soundToggle.setAttribute("aria-label", "Sound effects are unavailable in this browser");
+        return;
+      }
+      soundEnabled = true;
+      soundToggle.setAttribute("aria-pressed", "true");
+      soundToggle.setAttribute("aria-label", "Turn sound effects off");
+      if (soundLabel) soundLabel.textContent = "Sound on";
+      playSoundCue();
+      return;
+    }
+
+    soundEnabled = false;
+    soundToggle.setAttribute("aria-pressed", "false");
+    soundToggle.setAttribute("aria-label", "Turn sound effects on");
+    if (soundLabel) soundLabel.textContent = "Sound off";
+  });
+}
+
+document.addEventListener("click", (event) => {
+  if (
+    event.target instanceof Element &&
+    event.target.closest("a, button") &&
+    !event.target.closest("[data-sound-toggle]")
+  ) {
+    playSoundCue();
+  }
+});
+
+const progressIndicator = document.querySelector(".page-progress");
+if (progressIndicator) {
+  const updateScrollProgress = () => {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+    progressIndicator.style.setProperty("--scroll-progress", String(progress));
+  };
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  updateScrollProgress();
+}
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".home-page .section, .home-page .manifesto, .home-page .waitlist").forEach((section) => {
+    section.classList.add("reveal-section");
+    revealObserver.observe(section);
+  });
+}
+
+if (
+  heroVisual &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  heroVisual.addEventListener("pointermove", (event) => {
+    const bounds = heroVisual.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    heroVisual.style.setProperty("--spot-x", `${x * 100}%`);
+    heroVisual.style.setProperty("--spot-y", `${y * 100}%`);
+    heroVisual.style.setProperty("--drift-x", `${(0.5 - x) * 8}px`);
+    heroVisual.style.setProperty("--drift-y", `${(0.5 - y) * 8}px`);
+  });
+
+  heroVisual.addEventListener("pointerleave", () => {
+    heroVisual.style.removeProperty("--spot-x");
+    heroVisual.style.removeProperty("--spot-y");
+    heroVisual.style.removeProperty("--drift-x");
+    heroVisual.style.removeProperty("--drift-y");
+  });
+}
 
 if (menuToggle && primaryNav) {
   menuToggle.addEventListener("click", () => {
