@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1440" fill="none">
+  <title>Vajra Kalari arena concept artwork</title>
+  <desc>Two original martial artists face off in a dramatic arena inspired by Kerala.</desc>
+  <defs>
+    <linearGradient id="arena" x1="140" y1="80" x2="1050" y2="1360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29202B"/>
+      <stop offset=".52" stop-color="#11151B"/>
+      <stop offset="1" stop-color="#080A0D"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(0 510 -490 0 600 525)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9B95C"/>
+      <stop offset=".58" stop-color="#A4553D"/>
+      <stop offset="1" stop-color="#642F36"/>
+    </radialGradient>
+    <linearGradient id="left-armor" x1="242" y1="240" x2="470" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E47A52"/>
+      <stop offset="1" stop-color="#752D31"/>
+    </linearGradient>
+    <linearGradient id="right-armor" x1="750" y1="230" x2="940" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9C0FF"/>
+      <stop offset="1" stop-color="#6350A4"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="600" y1="930" x2="600" y2="1440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202329"/>
+      <stop offset="1" stop-color="#0B0D11"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0" cy="0" r="1" gradientTransform="matrix(0 720 -600 0 600 720)" gradientUnits="userSpaceOnUse">
+      <stop offset=".45" stop-color="#080A0D" stop-opacity="0"/>
+      <stop offset="1" stop-color="#080A0D" stop-opacity=".75"/>
+    </radialGradient>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".7" fill="#FFF2D7" fill-opacity=".26"/>
+    </pattern>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0v54" stroke="#F4EBD9" stroke-opacity=".08"/>
+    </pattern>
+    <filter id="glow" x="170" y="130" width="860" height="860" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+  </defs>
+  <path fill="url(#arena)" d="M0 0h1200v1440H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v1440H0z"/>
+  <circle cx="600" cy="520" r="390" fill="#E9A64C" fill-opacity=".34" filter="url(#glow)"/>
+  <circle cx="600" cy="520" r="330" fill="url(#sun)" fill-opacity=".88"/>
+  <circle cx="600" cy="520" r="357" stroke="#F8E8C8" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="600" cy="520" r="386" stroke="#F8E8C8" stroke-opacity=".25"/>
+  <circle cx="600" cy="520" r="302" stroke="#F2C66D" stroke-opacity=".55" stroke-dasharray="3 14"/>
+  <path d="M84 330c200 92 348 220 442 382M1118 304C944 415 812 564 690 760M74 862c207-134 366-282 526-464m526 480C925 796 793 666 677 493" stroke="#F7E5C1" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M0 980c198-70 397-91 600-42 207 49 402 32 600-42v544H0V980Z" fill="url(#floor)"/>
+  <path d="M0 1032c212-65 402-76 600-31 215 49 407 37 600-29" stroke="#D8F077" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M0 1110c218-43 404-37 600 0 211 40 400 39 600 9M0 1192c216-30 407-16 600 15 207 33 398 36 600 18M0 1286c215-20 403-2 600 23 215 26 405 30 600 21" stroke="#F4EBD9" stroke-opacity=".16"/>
+  <path d="m130 1440 300-460m640 460-300-460M360 1440l150-460m330 460L690 980M590 1440l10-460" stroke="#F4EBD9" stroke-opacity=".12"/>
+  <ellipse cx="372" cy="1000" rx="238" ry="48" fill="#050607" fill-opacity=".58"/>
+  <ellipse cx="828" cy="1000" rx="238" ry="48" fill="#050607" fill-opacity=".58"/>
+  <g transform="translate(80 300)">
+    <path d="m278 268 78 8 35 112-42 69-91-34-18-94 38-61Z" fill="url(#left-armor)" stroke="#26191C" stroke-width="10" stroke-linejoin="round"/>
+    <path d="m292 283 47 7 28 83-42 33-47-33 14-90Z" fill="#F4D5A2" fill-opacity=".78"/>
+    <circle cx="314" cy="225" r="38" fill="#D87950" stroke="#26191C" stroke-width="10"/>
+    <path d="m278 214 8-32 33-16 39 19 8 26-28-10-28 7-32 6Z" fill="#26191C"/>
+    <path d="m274 292-57 43-60-30m178-29 67 31 63-35" stroke="#A94B3B" stroke-linecap="round" stroke-linejoin="round" stroke-width="31"/>
+    <path d="m157 306-22-9m308-30 17-11" stroke="#F4D5A2" stroke-linecap="round" stroke-width="20"/>
+    <path d="m278 437-63 95-109 40m243-115 71 74 75 78" stroke="#913B36" stroke-linecap="round" stroke-linejoin="round" stroke-width="39"/>
+    <path d="m110 568-41 27m490-14 40 34" stroke="#D87950" stroke-linecap="round" stroke-width="28"/>
+    <path d="m424 289 146-112" stroke="#F4D5A2" stroke-linecap="round" stroke-width="9"/>
+    <path d="m568 178 31-25-3 40-28 17-17-16 17-16Z" fill="#D8F077"/>
+    <path d="m242 348-51 26m158 89 56 41" stroke="#F2C66D" stroke-linecap="round" stroke-width="7"/>
+  </g>
+  <g transform="translate(1120 290) scale(-1 1)">
+    <path d="m278 268 78 8 35 112-42 69-91-34-18-94 38-61Z" fill="url(#right-armor)" stroke="#171725" stroke-width="10" stroke-linejoin="round"/>
+    <path d="m292 283 47 7 28 83-42 33-47-33 14-90Z" fill="#D8F077" fill-opacity=".82"/>
+    <circle cx="314" cy="225" r="38" fill="#BEB3FF" stroke="#171725" stroke-width="10"/>
+    <path d="m278 214 8-32 33-16 39 19 8 26-28-10-28 7-32 6Z" fill="#171725"/>
+    <path d="m274 292-57 43-60-30m178-29 67 31 63-35" stroke="#7867C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="31"/>
+    <path d="m157 306-22-9m308-30 17-11" stroke="#D8F077" stroke-linecap="round" stroke-width="20"/>
+    <path d="m278 437-63 95-109 40m243-115 71 74 75 78" stroke="#6856A8" stroke-linecap="round" stroke-linejoin="round" stroke-width="39"/>
+    <path d="m110 568-41 27m490-14 40 34" stroke="#BEB3FF" stroke-linecap="round" stroke-width="28"/>
+    <path d="m424 289 146-112" stroke="#D8F077" stroke-linecap="round" stroke-width="9"/>
+    <path d="m568 178 31-25-3 40-28 17-17-16 17-16Z" fill="#E67A54"/>
+    <path d="m242 348-51 26m158 89 56 41" stroke="#D8F077" stroke-linecap="round" stroke-width="7"/>
+  </g>
+  <path d="M580 605h40m-20-20v40" stroke="#FFF2D7" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M72 96h118M72 96v118m1056-118h-118m118 0v118M72 1344h118m-118 0v-118m1056 118h-118m118 0v-118" stroke="#F4EBD9" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M0 0h1200v1440H0z" fill="url(#vignette)"/>
+  <rect width="1200" height="1440" fill="url(#grain)" opacity=".3"/>
+</svg>
