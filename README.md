@@ -4,9 +4,9 @@ Static, multi-page website for Ishantra Studio. The site uses plain HTML, CSS an
 
 ## Publishing
 
-The GitHub Actions workflow deploys the contents of `main` to GitHub Pages after each push. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** if it is not selected automatically.
+This is a static site, so no build workflow is needed. In the repository settings, choose **Pages → Build and deployment → Deploy from a branch**, then select **main** and **/(root)**. GitHub Pages republishes the site whenever changes are pushed to `main`.
 
-The repository can stay private while the published site is public, provided the GitHub account plan supports Pages from a private repository. The `CNAME` file is set to `ishantara.com`; also add that custom domain in Pages settings and point the domain's DNS records to GitHub Pages at the DNS provider. DNS changes and HTTPS provisioning can take time.
+The repository is public, so it can use GitHub Pages on GitHub Free. The `CNAME` file is set to `ishantara.com`; also add that custom domain in Pages settings and point the domain's DNS records to GitHub Pages at the DNS provider. DNS changes and HTTPS provisioning can take time.
 
 ## Waitlist
 
